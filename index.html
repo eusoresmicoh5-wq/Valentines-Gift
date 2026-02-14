@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #ffe0f0, #ff4f9a);
+    overflow: hidden;
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* Soft Glow Background Animation */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 10%, transparent 60%);
+    animation: glowMove 8s infinite alternate ease-in-out;
+}
+
+@keyframes glowMove {
+    from { transform: translate(-10%, -10%); }
+    to { transform: translate(10%, 10%); }
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #ff85b3;
+    transform: rotate(45deg);
+    animation: float 8s infinite linear;
+    opacity: 0.5;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #ff85b3;
+    border-radius: 50%;
+}
+
+.heart::before { top: -9px; left: 0; }
+.heart::after { left: -9px; top: 0; }
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+    50% { opacity: 0.7; }
+    100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+}
+
+/* Container Card */
+.container {
+    position: relative;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 60px;
+    border-radius: 25px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 70px rgba(255, 0, 120, 0.7);
+    border: 3px solid rgba(255,255,255,0.5);
+}
+
+/* Decorative Border Effect */
+.container::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 30px;
+    border: 2px dashed rgba(255,255,255,0.4);
+    pointer-events: none;
+}
+
+/* Button */
+button {
+    padding: 16px 40px;
+    font-size: 22px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff2d75, #ff99c8);
+    color: white;
+    font-family: "Times New Roman", Times, serif;
+    box-shadow: 0 0 25px #ff2d75;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #ff99c8;
+}
+
+/* Hidden Content */
+.hidden {
+    display: none;
+    margin-top: 35px;
+}
+
+/* Bouquet */
+.bouquet img {
+    width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    transform: translateY(250px) scale(0.8);
+    opacity: 0;
+    transition: all 2.8s ease;
+}
+
+.bouquet.show img {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* Love Note */
+.note {
+    margin-top: 30px;
+    font-size: 44px;
+    color: white;
+    text-shadow: 0 0 20px #ff2d75, 0 0 40px #ff99c8;
+    opacity: 0;
+    transition: opacity 2s ease 1.5s;
+}
+
+.note.show {
+    opacity: 1;
+}
+
+/* Kisses Footer */
+.footer {
+    margin-top: 20px;
+    font-size: 32px;
+    opacity: 0;
+    transition: opacity 2s ease 2s;
+}
+
+.footer.show {
+    opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<script>
+for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="container">
+    <button onclick="openSurprise()">Click to open your surprise 💌</button>
+
+    <div class="hidden" id="surprise">
+        <div class="bouquet" id="bouquet">
+            <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=1000&auto=format&fit=crop"
+                 alt="Full Bouquet of Pink Roses">
+        </div>
+
+        <div class="note" id="note">
+            HAPPY VALENTINES BABE,<br>
+            I LOVE YOU ❤️
+        </div>
+
+        <div class="footer" id="footer">
+            💋💋💋
+        </div>
+    </div>
+</div>
+
+<script>
+function openSurprise() {
+    document.querySelector("button").style.display = "none";
+    document.getElementById("surprise").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("bouquet").classList.add("show");
+        document.getElementById("note").classList.add("show");
+        document.getElementById("footer").classList.add("show");
+    }, 200);
+}
+</script>
+
+</body>
+</html>
